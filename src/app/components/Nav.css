@@ -1,0 +1,50 @@
+.nav{
+  margin: 0 auto;
+  display: flex;
+  gap: 28px;
+}
+
+.nav-link{
+  color: #0c0b09;
+  font-weight: 600;
+  position: relative;
+}
+
+/* Ensure links stay black in all non-hover states */
+.site-header .nav-link:link,
+.site-header .nav-link:visited,
+.site-header .nav-link:active,
+.site-header .nav-link:focus{
+  color: #0c0b09;
+  text-decoration: none;
+}
+
+.nav-link:hover{
+  opacity: .8;
+  color: #931F1F;
+}
+
+/* Dot indicator for active link */
+.nav-link.active::after{
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -1px;
+  width: 4px;
+  height: 4px;
+  background: #0c0b09;
+  border-radius: 50%;
+}
+
+/* mobile overrides for dot */
+@media (max-width: 768px){
+  .nav{
+    display: none;
+  }
+  .nav-link.active::after{
+    display: none;
+  }
+}
+
+

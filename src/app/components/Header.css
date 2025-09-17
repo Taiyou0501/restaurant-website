@@ -1,0 +1,103 @@
+/* Header styles */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #FBF4D8;
+}
+
+.header-inner{
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.logo{
+  font-weight: 800;
+  font-size: 20px;
+  color: #0c0b09;
+}
+
+
+/* Hamburger toggle - hidden on desktop */
+.menu-toggle{
+  display: none;
+  width: 40px;
+  height: 36px;
+  margin-right: 12px;
+  color: #0c0b09;
+}
+.menu-toggle i{
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Mobile drawer */
+.mobile-nav{
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 0;
+  overflow: hidden;
+  background: #FBF4D8;
+  box-shadow: 2px 0 10px rgba(0,0,0,.15);
+  transition: width .25s ease;
+  z-index: 999;
+}
+.mobile-nav.open{
+  width: 78%;
+  max-width: 320px;
+}
+.mobile-nav-content{
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 80px 20px 20px;
+}
+.mobile-nav .nav-link{
+  font-size: 18px;
+}
+.mobile-login{
+  align-self: start;
+  margin-top: 6px;
+}
+
+.backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  z-index: 998;
+}
+.backdrop.show{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Responsive rules */
+@media (max-width: 768px){
+  .nav{
+    display: none;
+  }
+  .menu-toggle{
+    display: grid;
+    place-items: center;
+  }
+  .header-inner{
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .logo{
+    margin-left: 4px;
+  }
+  /* Hide active dot on phone view */
+  .nav-link.active::after{
+    display: none;
+  }
+}
+
