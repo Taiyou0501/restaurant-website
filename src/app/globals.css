@@ -1,7 +1,35 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Enhanced smooth scrolling */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for better visual feedback */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #931F1F;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7a1a1a;
+}
+
 body{
   font-family: 'Open Sans', sans-serif !important;
-  background: #0c0b09;
-  color: #ffffff;
+  scroll-behavior: smooth;
+  transition: scroll-behavior 0.3s ease;
 }
 
 a{
@@ -21,10 +49,6 @@ h4,
 h5,
 h6{
   font-family: 'Playfair Display', serif;
-}
-
-body::-webkit-scrollbar{
-  display: none;
 }
 
 section{

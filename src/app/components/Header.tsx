@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import './Header.css';
 import Nav from './Nav';
-import LoginBtn from "./LoginBtn";
+import BookingBtn from "./BookingBtn";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,6 +11,13 @@ export default function Header() {
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
+  
+  const handleLogoClick = () => {
+    // Always toggle menu on mobile devices
+    if (window.innerWidth <= 768) {
+      toggleMenu();
+    }
+  };
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -19,6 +26,29 @@ export default function Header() {
         window.location.hash = '#home';
       }
       setActiveLink('#home');
+
+      // Scroll spy functionality
+      const handleScroll = () => {
+        const sections = ['#home', '#about', '#menu', '#reservation', '#contact'];
+        const scrollPosition = window.scrollY + 100; // Offset for header height
+
+        for (const section of sections) {
+          const element = document.querySelector(section);
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            const elementTop = rect.top + window.scrollY;
+            const elementBottom = elementTop + rect.height;
+
+            if (scrollPosition >= elementTop && scrollPosition < elementBottom) {
+              setActiveLink(section);
+              break;
+            }
+          }
+        }
+      };
+
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
     }
   }, []);
 
@@ -29,29 +59,31 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <button
-          className={`menu-toggle ${menuOpen ? 'is-open' : ''}`}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          onClick={toggleMenu}
-        >
-          <i className={menuOpen ? 'bi bi-x' : 'bi bi-list'}></i>
-        </button>
-        <div className="logo">LOGO</div>
+        <div className="logo" onClick={handleLogoClick}>
+          <img 
+            src="/Logo1.png" 
+            alt="Restaurant Logo" 
+          />
+        </div>
 
         <Nav activeLink={activeLink} onNavClick={handleNavClick} />
-        <LoginBtn/>
+        <BookingBtn/>
       </div>
 
       {/* Mobile drawer */}
       <div className={`mobile-nav ${menuOpen ? 'open' : ''}`}>
         <div className="mobile-nav-content">
+        <div className="logo" onClick={handleLogoClick}>
+          <img 
+            src="/Logo1.png" 
+            alt="Restaurant Logo" 
+          />
+          </div>
           <Nav
             activeLink={activeLink}
             onNavClick={(hash) => { handleNavClick(hash); closeMenu(); }}
-            containerClassName=""
+            containerClassName="mobile-nav-links"
           />
-          <a href="#login" className="login-btn mobile-login" onClick={closeMenu}>Login</a>
         </div>
       </div>
       <div className={`backdrop ${menuOpen ? 'show' : ''}`} onClick={closeMenu}></div>

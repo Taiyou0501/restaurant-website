@@ -9,7 +9,6 @@ import Script from "next/script";
 import "./globals.css";
 
 // import custom component
-import TopBar from "./components/TopBar";
 import Header from "./components/Header";
 
 const playfair = Playfair_Display({

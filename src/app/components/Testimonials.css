@@ -1,0 +1,8 @@
+.testimonial-section{
+  background-color: #931F1F;
+  background-image: url('../assets/BackgorundEffect.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+}
